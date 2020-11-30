@@ -57,9 +57,9 @@ vi build.sh
 ```
 ```
 ...
-BASE_OS_IMAGE="${BASE_OS_IMAGE:-adoptopenjdk/openjdk14-openj9:ubi}"
-OL_RUNTIME_VERSION="${OL_RUNTIME_VERSION:-20.0.0.9}"
-OL_UBI_IMAGE="${OL_UBI_IMAGE:-openliberty/open-liberty:20.0.0.9-kernel-java14-openj9-ubi}"
+BASE_OS_IMAGE="${BASE_OS_IMAGE:-adoptopenjdk/openjdk11-openj9:ubi}"
+OL_RUNTIME_VERSION="${OL_RUNTIME_VERSION:-20.0.0.11}"
+OL_UBI_IMAGE="${OL_UBI_IMAGE:-openliberty/open-liberty:20.0.0.11-kernel-slim-java11-openj9-ubi}"
 STACK_IMAGE="${STACK_IMAGE:-myrepo/image:tag}"
 DEVFILE_DOCKERFILE_LOC="${DEVFILE_DOCKERFILE_LOC:-https://<path to your custom application-stack application-stack/customizedStack/outer-loop/latest/Dockerfile>}"
 ...
@@ -87,6 +87,9 @@ DEVFILE_DOCKERFILE_LOC: The remote URL path where outer-loop Dockerfile will be 
 cd stackimage
 ```
 ```
+cp generated/Dockerfile .
+```
+```
 docker build -t myrepo/image:tag .
 ```
 
@@ -108,7 +111,7 @@ Example:
 
 ```
 git add .
-git commit -m 'Customized OL Stack using Java 14 with OpenJ9 and OpenLiberty 20.0.0.9'
+git commit -m 'Customized OL Stack using Java 14 with OpenJ9 and OpenLiberty 20.0.0.11'
 git push
 ```
 A customized Open Liberty application stack sample branch can be found [here](https://github.com/mezarin/application-stack/tree/customizedStack).
