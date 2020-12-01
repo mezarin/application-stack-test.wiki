@@ -16,12 +16,12 @@ cd application-stack
 
 2. Setup to persist your customization.
 
-There are different ways to persist your customization. Here we explore the option of persisting the customized Open Liberty application stack into a branch off of your cloned version the Open Liberty application stack.
+There are different ways to persist your customization and artifacts associated with it. Here we explore the option of persisting the customized Open Liberty application stack into a branch off of your cloned Open Liberty application stack main branch. Furthermore, we explore persisting custom application stack artifacts in a git release.
 
 - Create a branch.
 
 ```
-git checkout -b customizedStack
+git checkout -b custom-stack-ol200011-java14
 ```
 
 - Push this branch.
@@ -30,7 +30,7 @@ git checkout -b customizedStack
 git push
 ```
 
-Pushing the branch now allows you get the remote URL path to outer-loop Dockerfile file needed in the next step for outer loop deployments.
+Pushing the branch now allows you establish and get the remote URL path to the release in which you will place your outer-loop Dockerfile file needed in the next step for outer loop deployments.
 
 
 3. Customize the Open Liberty application stack base image.
