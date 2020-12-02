@@ -121,7 +121,7 @@ git push
 
 - Create a git release.
 
-For this step use the name you saved previously (<your-expected-release-name>). For this example it is: custom-ol200011-java14
+For this step use the name you saved previously (`<your-expected-release-name>`). For this example it is: custom-ol200011-java14
 
 - Add the following assets to the release:
 
