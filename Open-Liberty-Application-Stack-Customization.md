@@ -31,17 +31,17 @@ The default values provided provided by the defined customization arguments may 
 
 Customization arguments:
 
-```
-OL_RUNTIME_VERSION= The custom open liberty version you intend to use.
 
-BASE_OS_IMAGE: The custom adoptopenjdk **UBI** image you intend to use as base to build your custom Open Liberty application stack image. Adoptopenjdk **UBI** images can be found [here](https://hub.docker.com/u/adoptopenjdk).
+**OL_RUNTIME_VERSION**: The custom open liberty version you intend to use.
 
-OL_UBI_IMAGE: The custom **UBI** Open Liberty image matching your choice of Open Liberty driver and Java versions. This image is used for outer loop application deployment. Open Liberty images can be found [here](https://hub.docker.com/r/openliberty/open-liberty).
+**BASE_OS_IMAGE**: The custom adoptopenjdk **UBI** image you intend to use as base to build your custom Open Liberty application stack image. Adoptopenjdk **UBI** images can be found [here](https://hub.docker.com/u/adoptopenjdk).
 
-STACK_IMAGE: The custom Open Liberty base image name you will be creating next. This image is used for outer loop application deployment.
+**OL_UBI_IMAGE**: The custom **UBI** Open Liberty image matching your choice of Open Liberty driver and Java versions. This image is used for outer loop application deployment. Open Liberty images can be found [here](https://hub.docker.com/r/openliberty/open-liberty).
 
-DEVFILE_DOCKERFILE_LOC: The remote URL path where outer-loop Dockerfile will be persisted. This location is used for outer loop application deployment within devfile.yaml.
-```
+**STACK_IMAGE**: The custom Open Liberty base image name you will be creating next. This image is used for outer loop application deployment.
+
+**DEVFILE_DOCKERFILE_LOC**: The remote URL path where outer-loop Dockerfile will be persisted. This location is used for outer loop application deployment within devfile.yaml.
+
 
 Note: For the purpose of this example, the outer loop Dockerfile will be persisted into a repository release. Therefore, the value of DEVFILE_DOCKERFILE_LOC will look like this: https://<your-git-repo-path>/application-stack/releases/download/custom-ol200011-java14/Dockerfile
 
@@ -116,9 +116,11 @@ git commit -m 'Customized OL Stack using Java 14 with OpenJ9 and OpenLiberty 20.
 git push
 ```
 
-- Create a git release (i.e. custom-ol200011-java14) and add the following:
-../generated/Dockerfile to it (i.e. https://<your-git-repo-path>/application-stack/releases/download/custom-ol200011-java14/Dockerfile).
-../generated/devfile.yaml to it (i.e. https://<your-git-repo-path>/application-stack/releases/download/custom-ol200011-java14/devfile.yaml).
+- Create a git release (i.e. custom-ol200011-java14) and add the following assets:
+
+`../generated/Dockerfile (i.e. https://<your-git-repo-path>/application-stack/releases/download/custom-ol200011-java14/Dockerfile)`.
+
+`../generated/devfile.yaml (i.e. https://<your-git-repo-path>/application-stack/releases/download/custom-ol200011-java14/devfile.yaml)`.
 
 Note that the **generated** directory is ignored and was not copied to your remote branch.
 
