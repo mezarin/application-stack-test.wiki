@@ -14,9 +14,9 @@ git clone https://github.com/OpenLiberty/application-stack.git
 cd application-stack
 ```
 
-2. Setup to persist your customization.
+2. Persist your customization.
 
-There are different ways to persist your customization and artifacts associated with it. Here we explore the option of persisting the customized Open Liberty application stack into a branch off of your cloned Open Liberty application stack main branch. Furthermore, we explore persisting custom application stack artifacts in a git release.
+There are different ways to persist your customization. Here we explore the option of persisting the customized Open Liberty application stack in a branch off of your cloned Open Liberty application stack main branch, and the generated artifacts are stored in a git release.
 
 - Create a branch.
 
@@ -27,10 +27,8 @@ git checkout -b custom-stack-ol200011-java14
 3. Customize the Open Liberty application stack base image.
 
 - Review build.sh.
-The default values provided provided by the defined customization arguments may already match your target values. 
 
-Customization arguments:
-
+The default customization variable values defined in build.sh may already match your target values. The following customization variables are provided:
 
 **OL_RUNTIME_VERSION**: The custom open liberty version you intend to use.
 
@@ -42,14 +40,13 @@ Customization arguments:
 
 **DEVFILE_DOCKERFILE_LOC**: The remote URL path where outer-loop Dockerfile will be persisted. This location is used for outer loop application deployment within devfile.yaml.
 
-
-Note: For the purpose of this example, the outer loop Dockerfile will be persisted into a repository release. Therefore, the value of DEVFILE_DOCKERFILE_LOC will look like this: https://<your-git-repo-path>/application-stack/releases/download/custom-ol200011-java14/Dockerfile
+Note: 
+- For the purpose of this example, the outer loop Dockerfile will be persisted into a repository release. Therefore, the value of DEVFILE_DOCKERFILE_LOC will look like this: https://<your-git-repo-path>/application-stack/releases/download/<your-expected-release-name>/Dockerfile. Where <your-expected-release-name> is the name of the release you will create later on to persist your customization artifacts. Save the name.
+- Save STACK_IMAGE name you chose. It will also be used later on.
 
 - Run build.sh.
 
-The build.sh script will produce a set of artifacts with your customization located in a directory called: **generated**.
-
-Note: You may choose to persist your target values by updating the build.sh script itself or pass your target values directly to the script.
+If you want to persist your target customization values, you can update the build.sh script itself. If not, you can pass your target customization values as part of the script invocation.
 
 **Examples:**
 
@@ -58,8 +55,8 @@ Note: You may choose to persist your target values by updating the build.sh scri
 ```
 BASE_OS_IMAGE=adoptopenjdk/openjdk14-openj9:ubi \
 OL_RUNTIME_VERSION=20.0.0.11 \
-OL_UBI_IMAGE=openliberty/open-liberty:20.0.0.11-kernel-slim-java11-openj9-ubi \
-STACK_IMAGE=myrepo/image:tag \
+OL_UBI_IMAGE=openliberty/open-liberty:20.0.0.11-kernel-slim-java14-openj9-ubi \
+STACK_IMAGE=<my-repo>/<image>:<tag> \
 DEVFILE_DOCKERFILE_LOC=https://<your-git-repo-path>/application-stack/releases/download/custom-ol200011-java14/Dockerfile \
 ./build.sh
 ```
@@ -73,14 +70,17 @@ vi build.sh
 ...
 BASE_OS_IMAGE="${BASE_OS_IMAGE:-adoptopenjdk/openjdk14-openj9:ubi}"
 OL_RUNTIME_VERSION="${OL_RUNTIME_VERSION:-20.0.0.11}"
-OL_UBI_IMAGE="${OL_UBI_IMAGE:-openliberty/open-liberty:20.0.0.11-kernel-slim-java11-openj9-ubi}"
-STACK_IMAGE="${STACK_IMAGE:-myrepo/image:tag}"
+OL_UBI_IMAGE="${OL_UBI_IMAGE:-openliberty/open-liberty:20.0.0.11-kernel-slim-java14-openj9-ubi}"
+STACK_IMAGE="${STACK_IMAGE:-<my-repo>/<image>:<tag>}"
 DEVFILE_DOCKERFILE_LOC="${DEVFILE_DOCKERFILE_LOC:-https://<your-git-repo-path>/application-stack/releases/download/custom-ol200011-java14/Dockerfile}"
 ...
 ```
 ```
 ./build.sh
 ```
+
+The build.sh script will produce a set of artifacts with your customization and they are located in a directory called: **generated**.
+This directory is an output directory and not part of the application-stack repository content.
 
 4. Build your customized Open Liberty application stack base image.
 
@@ -91,17 +91,17 @@ cd stackimage
 cp ../generated/stackimage-Dockerfile Dockerfile
 ```
 ```
-docker build -t myrepo/image:tag .
+docker build -t <my-repo>/<image>:<tag> .
 ```
 
 **Where:**
-`myrepo/image:tag` is the java Open Liberty stack image name (STACK_IMAGE) you chose during artifact customization.
+`<my-repo>/<image>:<tag>` is the java Open Liberty stack image name you chose and saved during artifact customization (build.sh: STACK_IMAGE).
 
 
 5. Push your custom OpenLiberty application stack image to an accessible repository.
 
 ```
-docker push myrepo/image:tag
+docker push <my-repo>/<image>:<tag>
 ```
 
 6. Persist your customized Open Liberty application stack.
@@ -111,18 +111,17 @@ docker push myrepo/image:tag
 Example:
 
 ```
-git add .
+git add <files>
 git commit -m 'Customized OL Stack using Java 14 with OpenJ9 and OpenLiberty 20.0.0.11'
 git push
 ```
 
-- Create a git release (i.e. custom-ol200011-java14) and add the following assets:
+- Create a git release and add the following assets:
 
 `../generated/Dockerfile (i.e. https://<your-git-repo-path>/application-stack/releases/download/custom-ol200011-java14/Dockerfile)`.
 
 `../generated/devfile.yaml (i.e. https://<your-git-repo-path>/application-stack/releases/download/custom-ol200011-java14/devfile.yaml)`.
 
-Note that the **generated** directory is ignored and was not copied to your remote branch.
 
 A customized Open Liberty application stack sample branch can be found [here](https://github.com/mezarin/application-stack/tree/custom-stack-ol200011-java14).
 
