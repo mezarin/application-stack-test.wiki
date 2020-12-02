@@ -28,7 +28,9 @@ git checkout -b custom-stack-ol200011-java14
 
 - Review build.sh.
 
-The default customization variable values defined in build.sh may already match your target values. The following customization variables are provided:
+Review the default customization variable values defined in build.sh as they may already match your target values.
+
+The following customization variables are provided:
 
 **OL_RUNTIME_VERSION**: The custom open liberty version you intend to use.
 
@@ -40,13 +42,15 @@ The default customization variable values defined in build.sh may already match 
 
 **DEVFILE_DOCKERFILE_LOC**: The remote URL path where outer-loop Dockerfile will be persisted. This location is used for outer loop application deployment within devfile.yaml.
 
-Note: 
-- For the purpose of this example, the outer loop Dockerfile will be persisted into a repository release. Therefore, the value of DEVFILE_DOCKERFILE_LOC will look like this: https://<your-git-repo-path>/application-stack/releases/download/<your-expected-release-name>/Dockerfile. Where <your-expected-release-name> is the name of the release you will create later on to persist your customization artifacts. Save the name.
-- Save STACK_IMAGE name you chose. It will also be used later on.
+**Note:**
+
+For the purpose of this example, the outer loop Dockerfile will be persisted into a repository release. Therefore, the value of DEVFILE_DOCKERFILE_LOC will look like this: `https://<your-git-repo-path>/application-stack/releases/download/<your-expected-release-name>/Dockerfile`. Where `<your-expected-release-name>` is the name of the release you will create later on to persist your customization artifacts. Save the name.
+
+Save STACK_IMAGE name you chose. It will also be used later on.
 
 - Run build.sh.
 
-If you want to persist your target customization values, you can update the build.sh script itself. If not, you can pass your target customization values as part of the script invocation.
+You can run build.sh with the target customization values as inputs or you can update the build.sh script itself if you intend to persist the customization values and run the script with no inputs. For the purpose of this example, we will make the updates to the script.
 
 **Examples:**
 
@@ -79,8 +83,7 @@ DEVFILE_DOCKERFILE_LOC="${DEVFILE_DOCKERFILE_LOC:-https://<your-git-repo-path>/a
 ./build.sh
 ```
 
-The build.sh script will produce a set of artifacts with your customization and they are located in a directory called: **generated**.
-This directory is an output directory and not part of the application-stack repository content.
+The build.sh script will produce a set of artifacts with your target customization values. The artifacts are located in a directory called: **generated**. This directory is an output directory and not part of the application-stack repository content.
 
 4. Build your customized Open Liberty application stack base image.
 
@@ -116,7 +119,11 @@ git commit -m 'Customized OL Stack using Java 14 with OpenJ9 and OpenLiberty 20.
 git push
 ```
 
-- Create a git release and add the following assets:
+- Create a git release.
+
+For this step use the name you saved previously (<your-expected-release-name>). For this example it is: custom-ol200011-java14
+
+- Add the following assets to the release:
 
 `../generated/Dockerfile (i.e. https://<your-git-repo-path>/application-stack/releases/download/custom-ol200011-java14/Dockerfile)`.
 
