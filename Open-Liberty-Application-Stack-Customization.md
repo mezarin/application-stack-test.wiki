@@ -47,7 +47,7 @@ Note: For the purpose of this example, the outer loop Dockerfile will be persist
 
 - Run build.sh.
 
-The build.sh script will produce a set of artifacts with your customization located in the **generated** directory.
+The build.sh script will produce a set of artifacts with your customization located in a directory called: **generated**.
 
 Note: You may choose to persist your target values by updating the build.sh script itself or pass your target values directly to the script.
 
