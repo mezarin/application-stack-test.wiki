@@ -50,7 +50,7 @@ Save STACK_IMAGE name you chose. It will also be used later on.
 
 - Run build.sh.
 
-You can run build.sh with the target customization values as inputs or you can update the build.sh script itself if you intend to persist the customization values and run the script with no inputs. For the purpose of this example, we will make the updates to the script.
+You can run build.sh with the target customization values as inputs or you can update the build.sh script itself if you intend to persist the customization values and run the script with no inputs. For the purpose of this example, we will update the script.
 
 **Examples:**
 
